@@ -1,0 +1,138 @@
+:root {
+  --fondo: #0f172a;
+  --panel: #1e293b;
+  --texto: #e2e8f0;
+  --x: #38bdf8;
+  --o: #f472b6;
+  --acento: #22c55e;
+  --borde: #334155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top, #1d4ed8, var(--fondo) 55%);
+  color: var(--texto);
+  padding: 1rem;
+}
+
+.contenedor {
+  width: min(92vw, 520px);
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.marcador {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.puntos {
+  background-color: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.jugador-x {
+  color: var(--x);
+}
+
+.jugador-o {
+  color: var(--o);
+}
+
+.empates {
+  color: #facc15;
+}
+
+.estado {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tablero {
+  width: min(90vw, 360px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.casilla {
+  border: none;
+  border-radius: 12px;
+  background-color: var(--panel);
+  color: var(--texto);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.casilla:hover:not(:disabled) {
+  background-color: #334155;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.casilla:disabled {
+  cursor: not-allowed;
+  opacity: 0.96;
+}
+
+.casilla.x {
+  color: var(--x);
+}
+
+.casilla.o {
+  color: var(--o);
+}
+
+.btn-reiniciar {
+  border: none;
+  border-radius: 10px;
+  background-color: var(--acento);
+  color: #052e16;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.18s ease;
+}
+
+.btn-reiniciar:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 500px) {
+  .marcador {
+    grid-template-columns: 1fr;
+  }
+}
