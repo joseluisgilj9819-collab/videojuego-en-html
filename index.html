@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3 en Raya</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <h1>Juego: 3 en Raya</h1>
+
+      <section class="marcador" aria-label="Marcador de la partida">
+        <div class="puntos jugador-x">Jugador X: <span id="score-x">0</span></div>
+        <div class="puntos empates">Empates: <span id="score-draw">0</span></div>
+        <div class="puntos jugador-o">Jugador O: <span id="score-o">0</span></div>
+      </section>
+
+      <p id="estado" class="estado">Turno del jugador X</p>
+
+      <section
+        id="tablero"
+        class="tablero"
+        aria-label="Tablero de 3 en raya"
+      >
+        <button class="casilla" data-index="0" aria-label="Casilla 1"></button>
+        <button class="casilla" data-index="1" aria-label="Casilla 2"></button>
+        <button class="casilla" data-index="2" aria-label="Casilla 3"></button>
+        <button class="casilla" data-index="3" aria-label="Casilla 4"></button>
+        <button class="casilla" data-index="4" aria-label="Casilla 5"></button>
+        <button class="casilla" data-index="5" aria-label="Casilla 6"></button>
+        <button class="casilla" data-index="6" aria-label="Casilla 7"></button>
+        <button class="casilla" data-index="7" aria-label="Casilla 8"></button>
+        <button class="casilla" data-index="8" aria-label="Casilla 9"></button>
+      </section>
+
+      <button id="btn-reiniciar" class="btn-reiniciar" type="button">
+        Reiniciar tablero
+      </button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
